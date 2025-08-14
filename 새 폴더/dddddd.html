@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그인</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h2>로그인</h2>
+    <input type="text" id="phone" placeholder="전화번호 입력">
+    <button onclick="login()">로그인</button>
+    <p id="msg" style="color:red;"></p>
+</div>
+
+<script>
+function login() {
+    const phone = document.getElementById("phone").value.trim();
+    const msg = document.getElementById("msg");
+
+    const savedPhone = localStorage.getItem("phone");
+    if(phone === savedPhone) {
+        window.location.href = "chat.html";
+    } else {
+        msg.textContent = "회원가입이 필요하거나 전화번호가 틀렸습니다.";
+    }
+}
+</script>
+</body>
+</html>
